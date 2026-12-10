@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CakeRequest — Кондитерская тортов на заказ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #fdf8f9;
+      --bg-surface: #ffffff;
+      --rose-dark: #5c373f;
+      --rose-main: #784452;
+      --rose-mid: #9e6b78;
+      --rose-soft: #f5e8ec;
+      --text-main: #2d1b20;
+      --text-muted: #694c53;
+      --border-soft: rgba(120, 68, 82, 0.18);
+      --shadow-soft: 0 12px 32px rgba(92, 55, 63, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Шапка сайта: всегда видна на телефоне и ПК */
+    .cr-site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, rgba(253, 248, 249, 0.92), rgba(253, 248, 249, 0.4));
+      backdrop-filter: blur(8px);
+    }
+
+    .cr-site-nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      background: rgba(120, 68, 82, 0.95);
+      border: 1px solid rgba(255, 248, 249, 0.25);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cr-site-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: #fff8f9;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .cr-site-menu {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      list-style: none;
+    }
+
+    .cr-site-link {
+      display: inline-block;
+      padding: 6px 12px;
+      color: #fff8f9;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .cr-site-link:hover,
+    .cr-site-link.is-current {
+      background: rgba(255, 248, 249, 0.2);
+    }
+
+    .cr-site-login {
+      display: inline-block;
+      padding: 8px 18px;
+      background: #fdf8f9;
+      color: var(--rose-dark);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .cr-site-login:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    /* Главный баннер со слайдером */
+    .hero-section {
+      max-width: 1140px;
+      margin: 8px auto 48px;
+      padding: 0 16px;
+    }
+
+    .slider-card {
+      position: relative;
+      min-height: 460px;
+      border-radius: 32px;
+      overflow: hidden;
+      background-color: var(--rose-mid);
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      transition: background-image 0.5s ease;
+    }
+
+    .slider-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 460px;
+      padding: 48px 36px;
+      background: linear-gradient(125deg, rgba(92, 55, 63, 0.86) 0%, rgba(158, 107, 120, 0.72) 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 248, 249, 0.18);
+      border: 1px solid rgba(255, 248, 249, 0.3);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .hero-title {
+      max-width: 640px;
+      font-size: 2.4rem;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      max-width: 560px;
+      font-size: 1rem;
+      color: #fff8f9;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--rose-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .slider-controls {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px 20px;
+      margin-top: -54px;
+    }
+
+    .slider-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .slider-dot {
+      width: 10px;
+      height: 10px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+    }
+
+    .slider-dot.is-active {
+      width: 26px;
+      background: #ffffff;
+    }
+
+    .slider-arrows {
+      display: flex;
+      gap: 8px;
+    }
+
+    .slider-arrow {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(92, 55, 63, 0.65);
+      color: #ffffff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Секция истории и преимуществ */
+    .content-section {
+      max-width: 1140px;
+      margin: 0 auto 56px;
+      padding: 0 16px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: center;
+      background: var(--bg-surface);
+      padding: 32px;
+      border-radius: 28px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .story-image {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 20px;
+      background: var(--rose-soft);
+    }
+
+    .section-heading {
+      font-size: 1.8rem;
+      color: var(--rose-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-text {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Футер с копированием телефона и соцсетями */
+    .site-footer {
+      background: var(--rose-main);
+      color: #fff8f9;
+      padding: 36px 16px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .phone-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-phone-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--rose-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .copy-status {
+      font-size: 0.85rem;
+      color: #ffe6ec;
+      min-height: 1.2em;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .social-links a {
+      color: #fff8f9;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 248, 249, 0.14);
+    }
+
+    /* Адаптация под узкие экраны */
+    @media (max-width: 768px) {
+      .cr-site-header {
+        padding: 8px 10px;
+      }
+
+      .cr-site-nav {
+        padding: 10px 12px;
+        border-radius: 22px;
+        gap: 8px;
+      }
+
+      .cr-site-logo {
+        font-size: 1.35rem;
+      }
+
+      .cr-site-login {
+        padding: 6px 14px;
+        font-size: 0.84rem;
+      }
+
+      .cr-site-menu {
+        order: 3;
+        flex: 1 1 100%;
+        width: 100%;
+        justify-content: center;
+        gap: 4px 6px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 248, 249, 0.2);
+      }
+
+      .cr-site-link {
+        padding: 5px 8px;
+        font-size: 0.8rem;
+      }
+
+      .slider-card,
+      .slider-overlay {
+        min-height: 390px;
+        border-radius: 24px;
+      }
+
+      .slider-overlay {
+        padding: 32px 20px 72px;
+      }
+
+      .hero-title {
+        font-size: 1.65rem;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .story-image {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="cr-site-header">
+    <nav class="cr-site-nav" aria-label="Основная навигация">
+      <a class="cr-site-logo" href="index.html">CakeRequest</a>
+
+      <ul class="cr-site-menu">
+        <li><a class="cr-site-link is-current" href="index.html">Главная</a></li>
+        <li><a class="cr-site-link" href="about.html">О нас</a></li>
+        <li><a class="cr-site-link" href="flavors.html">Вкусы</a></li>
+        <li><a class="cr-site-link" href="builder.html">Конструктор</a></li>
+      </ul>
+
+      <a class="cr-site-login" href="login.html">Войти</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="slider-card" id="heroSlider">
+        <div class="slider-overlay">
+          <span class="hero-badge" id="slideBadge">Авторская кондитерская</span>
+          <h1 class="hero-title" id="slideTitle">Торты и бенто-десерты с вашим характером</h1>
+          <p class="hero-subtitle" id="slideSubtitle">
+            Подберите начинку, размер и декор в онлайн-конструкторе, а мы приготовим свежий десерт к вашему празднику.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="builder.html">Собрать торт</a>
+            <a class="btn-secondary" href="flavors.html">Смотреть вкусы</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-controls">
+        <div class="slider-dots" id="sliderDots" aria-label="Выбор слайда"></div>
+        <div class="slider-arrows">
+          <button type="button" class="slider-arrow" id="prevSlide" aria-label="Предыдущий слайд">‹</button>
+          <button type="button" class="slider-arrow" id="nextSlide" aria-label="Следующий слайд">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="story-grid">
+        <img
+          class="story-image"
+          src="IMG_10981C8BC0CB-1.jpeg"
+          alt="Десерты кондитерской CakeRequest"
+        >
+        <div>
+          <h2 class="section-heading">Наша история</h2>
+          <p class="section-text">
+            CakeRequest появился из любви к аккуратному декору, натуральным ингредиентам и спокойному выбору без лишней переписки. Вы можете рассчитать стоимость бенто или классического торта заранее и сразу отправить заявку.
+          </p>
+          <a class="btn-primary" style="background: var(--rose-main); color: #ffffff;" href="about.html">
+            Подробнее о нас
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">CakeRequest</div>
+        <div class="phone-box">
+          <span id="bakeryPhone">+7 (915) 067 63 01 </span>
+          <button type="button" class="copy-phone-btn" id="copyPhoneBtn">Скопировать номер</button>
+        </div>
+        <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://t.me/cakerequestt_bot" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.instagram.com/marfjek_cakes?gwpx=ems3M202eG84eHFr&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://wa.me/79057312166?s=p" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SLIDES = [
+      {
+        badge: 'Авторская кондитерская',
+        title: 'Торты и бенто-десерты с вашим характером',
+        subtitle: 'Подберите начинку, размер и декор в онлайн-конструкторе, а мы приготовим свежий десерт к вашему празднику.',
+        image: 'IMG_5759.JPG'
+      },
+      {
+        badge: 'Бенто и классика',
+        title: 'Нежные бисквиты и ягодные прослойки',
+        subtitle: 'Удобный калькулятор сразу покажет итоговую цену выбранного формата и оформления.',
+        image: 'IMG_5761.JPG'
+      },
+      {
+        badge: 'Быстрый расчёт',
+        title: 'Оформите заказ за пару минут',
+        subtitle: 'Выберите вкус, укажите пожелания по декору и отправьте заявку напрямую в нашу мастерскую.',
+        image: 'IMG_5750.JPG'
+      }
+    ];
+
+    const heroSlider = document.getElementById('heroSlider');
+    const slideBadge = document.getElementById('slideBadge');
+    const slideTitle = document.getElementById('slideTitle');
+    const slideSubtitle = document.getElementById('slideSubtitle');
+    const sliderDots = document.getElementById('sliderDots');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+
+    let currentIndex = 0;
+    let timerId = null;
+
+    function renderSlide(index) {
+      currentIndex = (index + SLIDES.length) % SLIDES.length;
+      const item = SLIDES[currentIndex];
+      heroSlider.style.backgroundImage = `url("${item.image}")`;
+      slideBadge.textContent = item.badge;
+      slideTitle.textContent = item.title;
+      slideSubtitle.textContent = item.subtitle;
+
+      Array.from(sliderDots.children).forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === currentIndex);
+      });
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      timerId = setInterval(() => renderSlide(currentIndex + 1), 4500);
+    }
+
+    function stopAutoPlay() {
+      if (timerId) clearInterval(timerId);
+    }
+
+    SLIDES.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'slider-dot' + (idx === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', `Слайд ${idx + 1}`);
+      dot.addEventListener('click', () => {
+        renderSlide(idx);
+        startAutoPlay();
+      });
+      sliderDots.appendChild(dot);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      renderSlide(currentIndex - 1);
+      startAutoPlay();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      renderSlide(currentIndex + 1);
+      startAutoPlay();
+    });
+
+    heroSlider.addEventListener('mouseenter', stopAutoPlay);
+    heroSlider.addEventListener('mouseleave', startAutoPlay);
+
+    renderSlide(0);
+    startAutoPlay();
+
+    // Копирование номера телефона в буфер обмена
+    const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+    const bakeryPhone = document.getElementById('bakeryPhone');
+    const copyStatus = document.getElementById('copyStatus');
+
+    copyPhoneBtn.addEventListener('click', async () => {
+      const numberText = bakeryPhone.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(numberText);
+        copyStatus.textContent = 'Номер скопирован';
+      } catch {
+        const tempInput = document.createElement('input');
+        tempInput.value = numberText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        copyStatus.textContent = 'Номер скопирован';
+      }
+      setTimeout(() => {
+        copyStatus.textContent = '';
+      }, 2500);
+    });
+  </script>
+</body>
+</html>

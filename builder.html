@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор торта — CakeRequest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #fdf8f9;
+      --bg-surface: #ffffff;
+      --rose-dark: #5c373f;
+      --rose-main: #784452;
+      --rose-mid: #9e6b78;
+      --rose-soft: #f5e8ec;
+      --text-main: #2d1b20;
+      --text-muted: #694c53;
+      --border-soft: rgba(120, 68, 82, 0.18);
+      --shadow-soft: 0 12px 32px rgba(92, 55, 63, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Шапка сайта: всегда видна на телефоне и ПК */
+    .cr-site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, rgba(253, 248, 249, 0.92), rgba(253, 248, 249, 0.4));
+      backdrop-filter: blur(8px);
+    }
+
+    .cr-site-nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      background: rgba(120, 68, 82, 0.95);
+      border: 1px solid rgba(255, 248, 249, 0.25);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cr-site-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: #fff8f9;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .cr-site-menu {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      list-style: none;
+    }
+
+    .cr-site-link {
+      display: inline-block;
+      padding: 6px 12px;
+      color: #fff8f9;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .cr-site-link:hover,
+    .cr-site-link.is-current {
+      background: rgba(255, 248, 249, 0.2);
+    }
+
+    .cr-site-login {
+      display: inline-block;
+      padding: 8px 18px;
+      background: #fdf8f9;
+      color: var(--rose-dark);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .cr-site-login:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    /* Заголовок конструктора */
+    .builder-hero {
+      max-width: 1140px;
+      margin: 8px auto 32px;
+      padding: 0 16px;
+    }
+
+    .builder-banner {
+      padding: 36px 32px;
+      border-radius: 32px;
+      background: linear-gradient(125deg, var(--rose-dark) 0%, var(--rose-mid) 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .builder-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 248, 249, 0.18);
+      border: 1px solid rgba(255, 248, 249, 0.3);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .builder-title {
+      font-size: 2.15rem;
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .builder-subtitle {
+      max-width: 640px;
+      color: #fff8f9;
+      font-size: 0.98rem;
+    }
+
+    /* Основная сетка конструктора */
+    .builder-layout {
+      max-width: 1140px;
+      margin: 0 auto 56px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border-radius: 28px;
+      padding: 28px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .step-block {
+      margin-bottom: 26px;
+    }
+
+    .step-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+      margin-bottom: 12px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      padding: 12px 14px;
+      text-align: left;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn.is-selected {
+      background: var(--rose-soft);
+      border-color: var(--rose-main);
+      color: var(--rose-dark);
+      font-weight: 600;
+    }
+
+    .option-price {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .weight-row {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .weight-row.is-hidden {
+      display: none;
+    }
+
+    .weight-select {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+      margin-bottom: 6px;
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .field-textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    /* Сводка заказа справа */
+    .summary-card {
+      position: sticky;
+      top: 104px;
+    }
+
+    .summary-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+      margin-bottom: 16px;
+    }
+
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.92rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .summary-row span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+
+    .total-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+    }
+
+    .total-price {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--rose-main);
+    }
+
+    .submit-order-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 999px;
+      background: var(--rose-main);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .submit-order-btn:hover:not(:disabled) {
+      background: var(--rose-dark);
+      transform: translateY(-1px);
+    }
+
+    .submit-order-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .order-feedback {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--rose-dark);
+      min-height: 1.2em;
+    }
+
+    .bot-direct-note {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .bot-direct-note a {
+      color: var(--rose-main);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Футер с копированием телефона и соцсетями */
+    .site-footer {
+      background: var(--rose-main);
+      color: #fff8f9;
+      padding: 36px 16px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .phone-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-phone-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--rose-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .copy-status {
+      font-size: 0.85rem;
+      color: #ffe6ec;
+      min-height: 1.2em;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .social-links a {
+      color: #fff8f9;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 248, 249, 0.14);
+    }
+
+    /* Адаптация под узкие экраны */
+    @media (max-width: 900px) {
+      .builder-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cr-site-header {
+        padding: 8px 10px;
+      }
+
+      .cr-site-nav {
+        padding: 10px 12px;
+        border-radius: 22px;
+        gap: 8px;
+      }
+
+      .cr-site-logo {
+        font-size: 1.35rem;
+      }
+
+      .cr-site-login {
+        padding: 6px 14px;
+        font-size: 0.84rem;
+      }
+
+      .cr-site-menu {
+        order: 3;
+        flex: 1 1 100%;
+        width: 100%;
+        justify-content: center;
+        gap: 4px 6px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 248, 249, 0.2);
+      }
+
+      .cr-site-link {
+        padding: 5px 8px;
+        font-size: 0.8rem;
+      }
+
+      .builder-banner {
+        padding: 28px 20px;
+        border-radius: 24px;
+      }
+
+      .builder-title {
+        font-size: 1.65rem;
+      }
+
+      .panel-card {
+        padding: 20px;
+        border-radius: 22px;
+      }
+
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="cr-site-header">
+    <nav class="cr-site-nav" aria-label="Основная навигация">
+      <a class="cr-site-logo" href="index.html">CakeRequest</a>
+
+      <ul class="cr-site-menu">
+        <li><a class="cr-site-link" href="index.html">Главная</a></li>
+        <li><a class="cr-site-link" href="about.html">О нас</a></li>
+        <li><a class="cr-site-link" href="flavors.html">Вкусы</a></li>
+        <li><a class="cr-site-link is-current" href="builder.html">Конструктор</a></li>
+      </ul>
+
+      <a class="cr-site-login" href="login.html">Войти</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="builder-hero">
+      <div class="builder-banner">
+        <span class="builder-badge">Онлайн-конструктор</span>
+        <h1 class="builder-title">Соберите свой десерт</h1>
+        <p class="builder-subtitle">
+          Выберите формат (бенто или торт от 1 кг), начинку и оформление — заявка сразу отправится в наш бот @cakerequestt_bot.
+        </p>
+      </div>
+    </section>
+
+    <section class="builder-layout">
+      <div class="panel-card">
+        <div class="step-block">
+          <h2 class="step-title">1. Формат десерта</h2>
+          <div class="options-grid" id="formatOptions">
+            <button type="button" class="option-btn is-selected" data-group="format" data-value="bento" data-label="Бенто">
+              <span>Бенто</span>
+              <span class="option-price">от 1 200 ₽</span>
+            </button>
+            <button type="button" class="option-btn" data-group="format" data-value="cake" data-label="Торт (за 1 кг / от 1,5 кг)">
+              <span>Торт (1 кг / от 1,5 кг)</span>
+              <span class="option-price">от 2 200 ₽/кг</span>
+            </button>
+          </div>
+
+          <div class="weight-row is-hidden" id="weightRow">
+            <label class="field-label" for="cakeWeightSelect" style="margin-bottom: 0;">Вес торта:</label>
+            <select class="weight-select" id="cakeWeightSelect">
+              <option value="1" selected>1 кг</option>
+              <option value="1.5">1,5 кг</option>
+              <option value="2">2 кг</option>
+              <option value="2.5">2,5 кг</option>
+              <option value="3">3 кг</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <h2 class="step-title">2. Начинка</h2>
+          <div class="options-grid" id="flavorOptions"></div>
+        </div>
+
+        <div class="step-block">
+          <h2 class="step-title">3. Оформление</h2>
+          <div class="options-grid" id="decorOptions">
+            <button type="button" class="option-btn is-selected" data-group="decor" data-label="Базовое оформление" data-price="0">
+              <span>Базовое оформление</span>
+              <span class="option-price">включено</span>
+            </button>
+            <button type="button" class="option-btn" data-group="decor" data-label="Ягодный декор" data-price="400">
+              <span>Ягодный декор</span>
+              <span class="option-price">+400 ₽</span>
+            </button>
+            <button type="button" class="option-btn" data-group="decor" data-label="Шоколад / банты" data-price="350">
+              <span>Шоколад / банты</span>
+              <span class="option-price">+350 ₽</span>
+            </button>
+            <button type="button" class="option-btn" data-group="decor" data-label="Индивидуальный декор" data-price="600">
+              <span>Индивидуальный декор</span>
+              <span class="option-price">+600 ₽</span>
+            </button>
+          </div>
+        </div>
+
+        <form class="step-block" id="cakeOrderForm">
+          <h2 class="step-title">4. Контакты и пожелания</h2>
+
+          <div class="field-group">
+            <label class="field-label" for="clientName">Ваше имя</label>
+            <input class="field-input" type="text" id="clientName" name="clientName" placeholder="Например, Анна" required>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="clientContact">Телефон или @username в Telegram</label>
+            <input class="field-input" type="text" id="clientContact" name="clientContact" placeholder="+7 ... или @username" required>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="clientDate">Желаемая дата</label>
+            <input class="field-input" type="date" id="clientDate" name="clientDate">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="clientNotes">Надпись на торте или комментарии</label>
+            <textarea class="field-textarea" id="clientNotes" name="clientNotes" placeholder="Текст надписи, цвет крема или особые пожелания..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-order-btn" id="submitOrderBtn">Отправить заявку в Telegram</button>
+          <div class="order-feedback" id="orderFeedback" aria-live="polite"></div>
+          <p class="bot-direct-note">
+            Также можно открыть чат напрямую: <a href="https://t.me/cakerequestt_bot" target="_blank" rel="noopener noreferrer">@cakerequestt_bot</a>
+          </p>
+        </form>
+      </div>
+
+      <aside class="panel-card summary-card" aria-label="Итог заказа">
+        <h2 class="summary-title">Ваш выбор</h2>
+        <ul class="summary-list">
+          <li class="summary-row">
+            <span>Формат:</span>
+            <span id="summaryFormat">Бенто</span>
+          </li>
+          <li class="summary-row">
+            <span>Начинка:</span>
+            <span id="summaryFlavor">Шоколад вишня</span>
+          </li>
+          <li class="summary-row">
+            <span>Декор:</span>
+            <span id="summaryDecor">Базовое оформление</span>
+          </li>
+        </ul>
+
+        <div class="total-box">
+          <span class="total-label">Итого:</span>
+          <span class="total-price" id="totalPrice">1 300 ₽</span>
+        </div>
+
+        <p class="field-label" style="font-weight: 400; color: var(--text-muted); margin-bottom: 0;">
+          После отправки заявка попадёт в бот @cakerequestt_bot для подтверждения даты и деталей.
+        </p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">CakeRequest</div>
+        <div class="phone-box">
+          <span id="bakeryPhone">+7 (915) 067 63 01 </span>
+          <button type="button" class="copy-phone-btn" id="copyPhoneBtn">Скопировать номер</button>
+        </div>
+        <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://t.me/cakerequestt_bot" target="_blank" rel="noopener noreferrer">Telegram-бот</a>
+        <a href="https://www.instagram.com/marfjek_cakes?gwpx=ems3M202eG84eHFr&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://wa.me/79057312166?s=p" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TELEGRAM_BOT_LINK = 'https://t.me/cakerequestt_bot';
+    const ORDER_ENDPOINT = '/.netlify/functions/send-order';
+
+    const FLAVORS = [
+      { id: 'choco-cherry', name: 'Шоколад вишня', cakePrice: 2300, bentoPrice: 1300 },
+      { id: 'vanilla-berry', name: 'Ваниль малина', cakePrice: 2300, bentoPrice: 1300 },
+      { id: 'banana-caramel', name: 'Банан карамель', cakePrice: 2200, bentoPrice: 1300 },
+      { id: 'honey-cake', name: 'Медовик', cakePrice: 2200, bentoPrice: 1200 },
+      { id: 'pistachio-berry', name: 'Фисташка малина', cakePrice: 2500, bentoPrice: 1600 },
+      { id: 'red-velvet', name: 'Красный бархат', cakePrice: 2200, bentoPrice: 1300 },
+      { id: 'snickers', name: 'Сникерс', cakePrice: 2200, bentoPrice: 1300 }
+    ];
+
+    const state = {
+      format: 'bento',
+      weight: 1,
+      flavorId: FLAVORS[0].id,
+      decor: { label: 'Базовое оформление', price: 0 }
+    };
+
+    const flavorOptionsEl = document.getElementById('flavorOptions');
+    const weightRowEl = document.getElementById('weightRow');
+    const cakeWeightSelect = document.getElementById('cakeWeightSelect');
+    const summaryFormatEl = document.getElementById('summaryFormat');
+    const summaryFlavorEl = document.getElementById('summaryFlavor');
+    const summaryDecorEl = document.getElementById('summaryDecor');
+    const totalPriceEl = document.getElementById('totalPrice');
+
+    function formatRub(amount) {
+      return `${Math.round(amount).toLocaleString('ru-RU')} ₽`;
+    }
+
+    function getSelectedFlavor() {
+      return FLAVORS.find((item) => item.id === state.flavorId) || FLAVORS[0];
+    }
+
+    function calculateTotal() {
+      const flavor = getSelectedFlavor();
+      const baseAmount = state.format === 'bento'
+        ? flavor.bentoPrice
+        : flavor.cakePrice * state.weight;
+      return baseAmount + state.decor.price;
+    }
+
+    function renderFlavorButtons() {
+      flavorOptionsEl.innerHTML = '';
+      FLAVORS.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn' + (item.id === state.flavorId ? ' is-selected' : '');
+        const priceLabel = state.format === 'bento'
+          ? formatRub(item.bentoPrice)
+          : `${formatRub(item.cakePrice)}/кг`;
+
+        btn.innerHTML = `
+          <span>${item.name}</span>
+          <span class="option-price">${priceLabel}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.flavorId = item.id;
+          renderFlavorButtons();
+          updateSummary();
+        });
+        flavorOptionsEl.appendChild(btn);
+      });
+    }
+
+    function updateSummary() {
+      const flavor = getSelectedFlavor();
+      if (state.format === 'bento') {
+        summaryFormatEl.textContent = 'Бенто';
+      } else {
+        const weightText = String(state.weight).replace('.', ',');
+        summaryFormatEl.textContent = `Торт (${weightText} кг)`;
+      }
+      summaryFlavorEl.textContent = flavor.name;
+      summaryDecorEl.textContent = state.decor.label;
+      totalPriceEl.textContent = formatRub(calculateTotal());
+    }
+
+    document.querySelectorAll('#formatOptions .option-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#formatOptions .option-btn').forEach((el) => {
+          el.classList.remove('is-selected');
+        });
+        btn.classList.add('is-selected');
+        state.format = btn.dataset.value;
+        weightRowEl.classList.toggle('is-hidden', state.format !== 'cake');
+        renderFlavorButtons();
+        updateSummary();
+      });
+    });
+
+    cakeWeightSelect.addEventListener('change', () => {
+      state.weight = Number(cakeWeightSelect.value);
+      updateSummary();
+    });
+
+    document.querySelectorAll('#decorOptions .option-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#decorOptions .option-btn').forEach((el) => {
+          el.classList.remove('is-selected');
+        });
+        btn.classList.add('is-selected');
+        state.decor = {
+          label: btn.dataset.label,
+          price: Number(btn.dataset.price || 0)
+        };
+        updateSummary();
+      });
+    });
+
+    const orderForm = document.getElementById('cakeOrderForm');
+    const submitOrderBtn = document.getElementById('submitOrderBtn');
+    const orderFeedback = document.getElementById('orderFeedback');
+
+    orderForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById('clientName').value.trim();
+      const contact = document.getElementById('clientContact').value.trim();
+      const date = document.getElementById('clientDate').value;
+      const notes = document.getElementById('clientNotes').value.trim();
+      const flavor = getSelectedFlavor();
+      const total = formatRub(calculateTotal());
+
+      const formatText = state.format === 'bento'
+        ? 'Бенто'
+        : `Торт (${String(state.weight).replace('.', ',')} кг)`;
+
+      submitOrderBtn.disabled = true;
+      orderFeedback.textContent = 'Отправляем заявку в @cakerequestt_bot...';
+
+      try {
+        const response = await fetch(ORDER_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            bot: TELEGRAM_BOT_LINK,
+            format: formatText,
+            flavor: flavor.name,
+            decor: state.decor.label,
+            total,
+            name,
+            contact,
+            date,
+            notes
+          })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.ok) {
+          orderFeedback.textContent = 'Заявка отправлена в @cakerequestt_bot! Скоро свяжемся с вами.';
+          orderForm.reset();
+        } else {
+          orderFeedback.textContent = `Не удалось отправить (${result.error || 'проверьте настройки сервера'}). Напишите нам в ${TELEGRAM_BOT_LINK}.`;
+        }
+      } catch {
+        orderFeedback.textContent = `Ошибка связи с сервером. Напишите нам напрямую в ${TELEGRAM_BOT_LINK}.`;
+      } finally {
+        submitOrderBtn.disabled = false;
+      }
+    });
+
+    const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+    const bakeryPhone = document.getElementById('bakeryPhone');
+    const copyStatus = document.getElementById('copyStatus');
+
+    copyPhoneBtn.addEventListener('click', async () => {
+      const numberText = bakeryPhone.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(numberText);
+        copyStatus.textContent = 'Номер скопирован';
+      } catch {
+        const tempInput = document.createElement('input');
+        tempInput.value = numberText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        copyStatus.textContent = 'Номер скопирован';
+      }
+      setTimeout(() => {
+        copyStatus.textContent = '';
+      }, 2500);
+    });
+
+    renderFlavorButtons();
+    updateSummary();
+  </script>
+</body>
+</html>

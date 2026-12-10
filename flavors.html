@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вкусы и начинки — CakeRequest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #fdf8f9;
+      --bg-surface: #ffffff;
+      --rose-dark: #5c373f;
+      --rose-main: #784452;
+      --rose-mid: #9e6b78;
+      --rose-soft: #f5e8ec;
+      --text-main: #2d1b20;
+      --text-muted: #694c53;
+      --border-soft: rgba(120, 68, 82, 0.18);
+      --shadow-soft: 0 12px 32px rgba(92, 55, 63, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Шапка сайта: всегда видна на телефоне и ПК */
+    .cr-site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, rgba(253, 248, 249, 0.92), rgba(253, 248, 249, 0.4));
+      backdrop-filter: blur(8px);
+    }
+
+    .cr-site-nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      background: rgba(120, 68, 82, 0.95);
+      border: 1px solid rgba(255, 248, 249, 0.25);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cr-site-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: #fff8f9;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .cr-site-menu {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      list-style: none;
+    }
+
+    .cr-site-link {
+      display: inline-block;
+      padding: 6px 12px;
+      color: #fff8f9;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .cr-site-link:hover,
+    .cr-site-link.is-current {
+      background: rgba(255, 248, 249, 0.2);
+    }
+
+    .cr-site-login {
+      display: inline-block;
+      padding: 8px 18px;
+      background: #fdf8f9;
+      color: var(--rose-dark);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .cr-site-login:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    /* Вводный баннер */
+    .flavors-hero {
+      max-width: 1140px;
+      margin: 8px auto 28px;
+      padding: 0 16px;
+    }
+
+    .flavors-banner {
+      padding: 40px 32px;
+      border-radius: 32px;
+      background: linear-gradient(125deg, var(--rose-dark) 0%, var(--rose-mid) 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .flavors-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 248, 249, 0.18);
+      border: 1px solid rgba(255, 248, 249, 0.3);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .flavors-title {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .flavors-subtitle {
+      max-width: 660px;
+      color: #fff8f9;
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-light {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--rose-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Переключатель формата цен */
+    .format-bar {
+      max-width: 1140px;
+      margin: 0 auto 28px;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .format-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      background: var(--bg-surface);
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .format-tab {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .format-tab.is-active {
+      background: var(--rose-main);
+      color: #ffffff;
+    }
+
+    .format-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Сетка вкусов */
+    .flavors-section {
+      max-width: 1140px;
+      margin: 0 auto 56px;
+      padding: 0 16px;
+    }
+
+    .flavors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .flavor-card {
+      background: var(--bg-surface);
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flavor-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: var(--rose-soft);
+    }
+
+    .flavor-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .flavor-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+    }
+
+    .flavor-prices {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .flavor-prices strong {
+      color: var(--rose-main);
+      font-weight: 700;
+    }
+
+    .flavor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      margin-top: 6px;
+    }
+
+    .flavor-active-price {
+      font-weight: 700;
+      color: var(--rose-dark);
+      font-size: 1.05rem;
+    }
+
+    .flavor-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--rose-main);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .flavor-btn:hover {
+      background: var(--rose-dark);
+    }
+
+    /* Футер с копированием телефона и соцсетями */
+    .site-footer {
+      background: var(--rose-main);
+      color: #fff8f9;
+      padding: 36px 16px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .phone-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-phone-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--rose-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .copy-status {
+      font-size: 0.85rem;
+      color: #ffe6ec;
+      min-height: 1.2em;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .social-links a {
+      color: #fff8f9;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 248, 249, 0.14);
+    }
+
+    /* Адаптация под узкие экраны */
+    @media (max-width: 960px) {
+      .flavors-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cr-site-header {
+        padding: 8px 10px;
+      }
+
+      .cr-site-nav {
+        padding: 10px 12px;
+        border-radius: 22px;
+        gap: 8px;
+      }
+
+      .cr-site-logo {
+        font-size: 1.35rem;
+      }
+
+      .cr-site-login {
+        padding: 6px 14px;
+        font-size: 0.84rem;
+      }
+
+      .cr-site-menu {
+        order: 3;
+        flex: 1 1 100%;
+        width: 100%;
+        justify-content: center;
+        gap: 4px 6px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 248, 249, 0.2);
+      }
+
+      .cr-site-link {
+        padding: 5px 8px;
+        font-size: 0.8rem;
+      }
+
+      .flavors-banner {
+        padding: 30px 20px;
+        border-radius: 24px;
+      }
+
+      .flavors-title {
+        font-size: 1.65rem;
+      }
+
+      .flavors-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="cr-site-header">
+    <nav class="cr-site-nav" aria-label="Основная навигация">
+      <a class="cr-site-logo" href="index.html">CakeRequest</a>
+
+      <ul class="cr-site-menu">
+        <li><a class="cr-site-link" href="index.html">Главная</a></li>
+        <li><a class="cr-site-link" href="about.html">О нас</a></li>
+        <li><a class="cr-site-link is-current" href="flavors.html">Вкусы</a></li>
+        <li><a class="cr-site-link" href="builder.html">Конструктор</a></li>
+      </ul>
+
+      <a class="cr-site-login" href="login.html">Войти</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="flavors-hero">
+      <div class="flavors-banner">
+        <span class="flavors-badge">Начинки и цены</span>
+        <h1 class="flavors-title">Вкусы для тортов и бенто</h1>
+        <p class="flavors-subtitle">
+          Указаны цены за килограммовый торт (и от 1,5 кг за каждый кг) и отдельно для бенто-тортов.
+        </p>
+        <a class="btn-light" href="builder.html">Перейти в конструктор</a>
+      </div>
+    </section>
+
+    <div class="format-bar">
+      <div class="format-tabs" role="tablist">
+        <button type="button" class="format-tab is-active" data-mode="cake">Торт (за 1 кг / от 1,5 кг)</button>
+        <button type="button" class="format-tab" data-mode="bento">Бенто</button>
+      </div>
+      <div class="format-note" id="formatNote">Показаны цены за 1 кг (и от 1,5 кг)</div>
+    </div>
+
+    <section class="flavors-section">
+      <div class="flavors-grid" id="flavorsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">CakeRequest</div>
+        <div class="phone-box">
+          <span id="bakeryPhone">+7 (915) 067 63 01 </span>
+          <button type="button" class="copy-phone-btn" id="copyPhoneBtn">Скопировать номер</button>
+        </div>
+        <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://t.me/cakerequestt_bot" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.instagram.com/marfjek_cakes?gwpx=ems3M202eG84eHFr&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://wa.me/79057312166?s=p" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const FLAVORS = [
+      {
+        name: 'Шоколад вишня',
+        cakePrice: 2300,
+        bentoPrice: 1300,
+        image: 'IMG_8643660B8C64-1.jpeg'
+      },
+      {
+        name: 'Ваниль малина',
+        cakePrice: 2300,
+        bentoPrice: 1300,
+        image: 'IMG_8643660B8C64-7.jpeg'
+      },
+      {
+        name: 'Банан карамель',
+        cakePrice: 2200,
+        bentoPrice: 1300,
+        image: 'IMG_8643660B8C64-5.jpeg'
+      },
+      {
+        name: 'Медовик',
+        cakePrice: 2200,
+        bentoPrice: 1200,
+        image: 'IMG_8643660B8C64-4.jpeg'
+      },
+      {
+        name: 'Фисташка малина',
+        cakePrice: 2500,
+        bentoPrice: 1600,
+        image: 'IMG_8643660B8C64-2.jpeg'
+      },
+      {
+        name: 'Красный бархат',
+        cakePrice: 2200,
+        bentoPrice: 1300,
+        image: 'IMG_8643660B8C64-3.jpeg'
+      },
+      {
+        name: 'Сникерс',
+        cakePrice: 2200,
+        bentoPrice: 1300,
+        image: 'IMG_8643660B8C64-6.jpeg'
+      }
+    ];
+
+    const flavorsGrid = document.getElementById('flavorsGrid');
+    const formatNote = document.getElementById('formatNote');
+    const tabs = document.querySelectorAll('.format-tab');
+    let currentMode = 'cake';
+
+    function formatRub(amount) {
+      return `${amount.toLocaleString('ru-RU')} ₽`;
+    }
+
+    function renderFlavors() {
+      flavorsGrid.innerHTML = '';
+      formatNote.textContent = currentMode === 'cake'
+        ? 'Показаны цены за 1 кг (и от 1,5 кг за 1 кг)'
+        : 'Показаны цены за бенто-торт';
+
+      FLAVORS.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'flavor-card';
+
+        const activePriceText = currentMode === 'cake'
+          ? `${formatRub(item.cakePrice)} / кг`
+          : formatRub(item.bentoPrice);
+
+        card.innerHTML = `
+          <img class="flavor-img" src="${item.image}" alt="${item.name}">
+          <div class="flavor-body">
+            <h2 class="flavor-name">${item.name}</h2>
+            <div class="flavor-prices">
+              <div>Торт (1 кг / от 1,5 кг): <strong>${formatRub(item.cakePrice)}</strong></div>
+              <div>Бенто: <strong>${formatRub(item.bentoPrice)}</strong></div>
+            </div>
+            <div class="flavor-footer">
+              <span class="flavor-active-price">${activePriceText}</span>
+              <a class="flavor-btn" href="builder.html">Выбрать</a>
+            </div>
+          </div>
+        `;
+        flavorsGrid.appendChild(card);
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        currentMode = tab.dataset.mode;
+        tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+        renderFlavors();
+      });
+    });
+
+    const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+    const bakeryPhone = document.getElementById('bakeryPhone');
+    const copyStatus = document.getElementById('copyStatus');
+
+    copyPhoneBtn.addEventListener('click', async () => {
+      const numberText = bakeryPhone.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(numberText);
+        copyStatus.textContent = 'Номер скопирован';
+      } catch {
+        const tempInput = document.createElement('input');
+        tempInput.value = numberText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        copyStatus.textContent = 'Номер скопирован';
+      }
+      setTimeout(() => {
+        copyStatus.textContent = '';
+      }, 2500);
+    });
+
+    renderFlavors();
+  </script>
+</body>
+</html>

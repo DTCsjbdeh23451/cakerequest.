@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — CakeRequest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #fdf8f9;
+      --bg-surface: #ffffff;
+      --rose-dark: #5c373f;
+      --rose-main: #784452;
+      --rose-mid: #9e6b78;
+      --rose-soft: #f5e8ec;
+      --text-main: #2d1b20;
+      --text-muted: #694c53;
+      --border-soft: rgba(120, 68, 82, 0.18);
+      --shadow-soft: 0 12px 32px rgba(92, 55, 63, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    /* Шапка сайта: всегда видна на телефоне и ПК */
+    .cr-site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, rgba(253, 248, 249, 0.92), rgba(253, 248, 249, 0.4));
+      backdrop-filter: blur(8px);
+    }
+
+    .cr-site-nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      background: rgba(120, 68, 82, 0.95);
+      border: 1px solid rgba(255, 248, 249, 0.25);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cr-site-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: #fff8f9;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .cr-site-menu {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      list-style: none;
+    }
+
+    .cr-site-link {
+      display: inline-block;
+      padding: 6px 12px;
+      color: #fff8f9;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .cr-site-link:hover,
+    .cr-site-link.is-current {
+      background: rgba(255, 248, 249, 0.2);
+    }
+
+    .cr-site-login {
+      display: inline-block;
+      padding: 8px 18px;
+      background: #fdf8f9;
+      color: var(--rose-dark);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .cr-site-login.is-current {
+      box-shadow: 0 0 0 2px rgba(255, 248, 249, 0.45);
+    }
+
+    /* Карточка входа и регистрации */
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border-radius: 28px;
+      padding: 32px 28px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 6px;
+      background: var(--bg-page);
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 24px;
+    }
+
+    .auth-tab {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab.is-active {
+      background: var(--rose-main);
+      color: #ffffff;
+    }
+
+    .auth-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+      margin-bottom: 6px;
+    }
+
+    .auth-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group.is-hidden {
+      display: none;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.94rem;
+    }
+
+    .submit-auth-btn {
+      width: 100%;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 999px;
+      background: var(--rose-main);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .submit-auth-btn:hover {
+      background: var(--rose-dark);
+      transform: translateY(-1px);
+    }
+
+    .auth-feedback {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--rose-dark);
+      min-height: 1.2em;
+      text-align: center;
+    }
+
+    /* Футер с копированием телефона и соцсетями */
+    .site-footer {
+      background: var(--rose-main);
+      color: #fff8f9;
+      padding: 36px 16px;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .phone-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-phone-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--rose-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .copy-status {
+      font-size: 0.85rem;
+      color: #ffe6ec;
+      min-height: 1.2em;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .social-links a {
+      color: #fff8f9;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 248, 249, 0.14);
+    }
+
+    /* Адаптация под узкие экраны */
+    @media (max-width: 768px) {
+      .cr-site-header {
+        padding: 8px 10px;
+      }
+
+      .cr-site-nav {
+        padding: 10px 12px;
+        border-radius: 22px;
+        gap: 8px;
+      }
+
+      .cr-site-logo {
+        font-size: 1.35rem;
+      }
+
+      .cr-site-login {
+        padding: 6px 14px;
+        font-size: 0.84rem;
+      }
+
+      .cr-site-menu {
+        order: 3;
+        flex: 1 1 100%;
+        width: 100%;
+        justify-content: center;
+        gap: 4px 6px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 248, 249, 0.2);
+      }
+
+      .cr-site-link {
+        padding: 5px 8px;
+        font-size: 0.8rem;
+      }
+
+      .auth-card {
+        padding: 24px 20px;
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="cr-site-header">
+    <nav class="cr-site-nav" aria-label="Основная навигация">
+      <a class="cr-site-logo" href="index.html">CakeRequest</a>
+
+      <ul class="cr-site-menu">
+        <li><a class="cr-site-link" href="index.html">Главная</a></li>
+        <li><a class="cr-site-link" href="about.html">О нас</a></li>
+        <li><a class="cr-site-link" href="flavors.html">Вкусы</a></li>
+        <li><a class="cr-site-link" href="builder.html">Конструктор</a></li>
+      </ul>
+
+      <a class="cr-site-login is-current" href="login.html">Войти</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="auth-card">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" id="tabLogin" role="tab" aria-selected="true">Вход</button>
+        <button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false">Регистрация</button>
+      </div>
+
+      <h1 class="auth-title" id="authTitle">С возвращением!</h1>
+      <p class="auth-subtitle" id="authSubtitle">Войдите, чтобы отслеживать статус ваших заказов.</p>
+
+      <form id="authForm">
+        <div class="field-group is-hidden" id="nameGroup">
+          <label class="field-label" for="authName">Ваше имя</label>
+          <input class="field-input" type="text" id="authName" placeholder="Например, Анна">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="authEmail">Электронная почта или телефон</label>
+          <input class="field-input" type="text" id="authEmail" placeholder="name@example.com" required>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="authPassword">Пароль</label>
+          <input class="field-input" type="password" id="authPassword" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="submit-auth-btn" id="authSubmitBtn">Войти</button>
+        <div class="auth-feedback" id="authFeedback" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">CakeRequest</div>
+        <div class="phone-box">
+          <span id="bakeryPhone">+7 (915) 067 63 01 </span>
+          <button type="button" class="copy-phone-btn" id="copyPhoneBtn">Скопировать номер</button>
+        </div>
+        <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://t.me/cakerequestt_bot" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.instagram.com/marfjek_cakes?gwpx=ems3M202eG84eHFr&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://wa.me/79057312166?s=p" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const authTitle = document.getElementById('authTitle');
+    const authSubtitle = document.getElementById('authSubtitle');
+    const nameGroup = document.getElementById('nameGroup');
+    const authName = document.getElementById('authName');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authForm = document.getElementById('authForm');
+    const authFeedback = document.getElementById('authFeedback');
+
+    let isRegisterMode = false;
+
+    function setMode(register) {
+      isRegisterMode = register;
+      tabLogin.classList.toggle('is-active', !register);
+      tabRegister.classList.toggle('is-active', register);
+      tabLogin.setAttribute('aria-selected', String(!register));
+      tabRegister.setAttribute('aria-selected', String(register));
+
+      nameGroup.classList.toggle('is-hidden', !register);
+      authName.required = register;
+
+      if (register) {
+        authTitle.textContent = 'Создать аккаунт';
+        authSubtitle.textContent = 'Сохраняйте любимые начинки и историю заказов.';
+        authSubmitBtn.textContent = 'Зарегистрироваться';
+      } else {
+        authTitle.textContent = 'С возвращением!';
+        authSubtitle.textContent = 'Войдите, чтобы отслеживать статус ваших заказов.';
+        authSubmitBtn.textContent = 'Войти';
+      }
+      authFeedback.textContent = '';
+    }
+
+    tabLogin.addEventListener('click', () => setMode(false));
+    tabRegister.addEventListener('click', () => setMode(true));
+
+    authForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const loginValue = document.getElementById('authEmail').value.trim();
+      authFeedback.textContent = isRegisterMode
+        ? `Аккаунт для ${loginValue} готов (демо-режим без сервера).`
+        : `Вход выполнен для ${loginValue} (демо-режим без сервера).`;
+    });
+
+    const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+    const bakeryPhone = document.getElementById('bakeryPhone');
+    const copyStatus = document.getElementById('copyStatus');
+
+    copyPhoneBtn.addEventListener('click', async () => {
+      const numberText = bakeryPhone.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(numberText);
+        copyStatus.textContent = 'Номер скопирован';
+      } catch {
+        const tempInput = document.createElement('input');
+        tempInput.value = numberText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        copyStatus.textContent = 'Номер скопирован';
+      }
+      setTimeout(() => {
+        copyStatus.textContent = '';
+      }, 2500);
+    });
+  </script>
+</body>
+</html>

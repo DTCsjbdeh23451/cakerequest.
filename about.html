@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О нас — CakeRequest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #fdf8f9;
+      --bg-surface: #ffffff;
+      --rose-dark: #5c373f;
+      --rose-main: #784452;
+      --rose-mid: #9e6b78;
+      --rose-soft: #f5e8ec;
+      --text-main: #2d1b20;
+      --text-muted: #694c53;
+      --border-soft: rgba(120, 68, 82, 0.18);
+      --shadow-soft: 0 12px 32px rgba(92, 55, 63, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Шапка сайта: всегда видна на телефоне и ПК */
+    .cr-site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, rgba(253, 248, 249, 0.92), rgba(253, 248, 249, 0.4));
+      backdrop-filter: blur(8px);
+    }
+
+    .cr-site-nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      background: rgba(120, 68, 82, 0.95);
+      border: 1px solid rgba(255, 248, 249, 0.25);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cr-site-logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      color: #fff8f9;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .cr-site-menu {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      list-style: none;
+    }
+
+    .cr-site-link {
+      display: inline-block;
+      padding: 6px 12px;
+      color: #fff8f9;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .cr-site-link:hover,
+    .cr-site-link.is-current {
+      background: rgba(255, 248, 249, 0.2);
+    }
+
+    .cr-site-login {
+      display: inline-block;
+      padding: 8px 18px;
+      background: #fdf8f9;
+      color: var(--rose-dark);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .cr-site-login:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    /* Вводный баннер страницы */
+    .about-hero {
+      max-width: 1140px;
+      margin: 8px auto 44px;
+      padding: 0 16px;
+    }
+
+    .about-banner {
+      padding: 44px 36px;
+      border-radius: 32px;
+      background: linear-gradient(125deg, var(--rose-dark) 0%, var(--rose-mid) 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 248, 249, 0.2);
+      border: 1px solid rgba(255, 248, 249, 0.35);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .about-title {
+      max-width: 680px;
+      font-size: 2.25rem;
+      line-height: 1.2;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .about-lead {
+      max-width: 620px;
+      font-size: 1rem;
+      color: #fff8f9;
+      margin-bottom: 22px;
+    }
+
+    .btn-light {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--rose-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Секции контента */
+    .section-wrap {
+      max-width: 1140px;
+      margin: 0 auto 48px;
+      padding: 0 16px;
+    }
+
+    .story-card {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: center;
+      background: var(--bg-surface);
+      padding: 32px;
+      border-radius: 28px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .story-photo-box {
+      width: 100%;
+      min-height: 280px;
+      max-height: 360px;
+      padding: 16px;
+      border-radius: 20px;
+      background: var(--rose-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Картинка влезает полностью без обрезки */
+    .story-photo {
+      max-width: 100%;
+      max-height: 320px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .section-heading {
+      font-size: 1.75rem;
+      color: var(--rose-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-text {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .value-card {
+      background: var(--bg-surface);
+      padding: 24px;
+      border-radius: 24px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .value-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+      margin-bottom: 8px;
+    }
+
+    .value-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Футер с копированием телефона и соцсетями */
+    .site-footer {
+      background: var(--rose-main);
+      color: #fff8f9;
+      padding: 36px 16px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .phone-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-phone-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--rose-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .copy-status {
+      font-size: 0.85rem;
+      color: #ffe6ec;
+      min-height: 1.2em;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .social-links a {
+      color: #fff8f9;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 248, 249, 0.14);
+    }
+
+    /* Адаптация под узкие экраны */
+    @media (max-width: 900px) {
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .cr-site-header {
+        padding: 8px 10px;
+      }
+
+      .cr-site-nav {
+        padding: 10px 12px;
+        border-radius: 22px;
+        gap: 8px;
+      }
+
+      .cr-site-logo {
+        font-size: 1.35rem;
+      }
+
+      .cr-site-login {
+        padding: 6px 14px;
+        font-size: 0.84rem;
+      }
+
+      .cr-site-menu {
+        order: 3;
+        flex: 1 1 100%;
+        width: 100%;
+        justify-content: center;
+        gap: 4px 6px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 248, 249, 0.2);
+      }
+
+      .cr-site-link {
+        padding: 5px 8px;
+        font-size: 0.8rem;
+      }
+
+      .about-banner {
+        padding: 32px 20px;
+        border-radius: 24px;
+      }
+
+      .about-title {
+        font-size: 1.65rem;
+      }
+
+      .story-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .story-photo-box {
+        min-height: 220px;
+        max-height: 280px;
+      }
+
+      .story-photo {
+        max-height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="cr-site-header">
+    <nav class="cr-site-nav" aria-label="Основная навигация">
+      <a class="cr-site-logo" href="index.html">CakeRequest</a>
+
+      <ul class="cr-site-menu">
+        <li><a class="cr-site-link" href="index.html">Главная</a></li>
+        <li><a class="cr-site-link is-current" href="about.html">О нас</a></li>
+        <li><a class="cr-site-link" href="flavors.html">Вкусы</a></li>
+        <li><a class="cr-site-link" href="builder.html">Конструктор</a></li>
+      </ul>
+
+      <a class="cr-site-login" href="login.html">Войти</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="about-hero">
+      <div class="about-banner">
+        <span class="about-badge">О кондитерской CakeRequest</span>
+        <h1 class="about-title">Создаём десерты, в которых важна каждая деталь</h1>
+        <p class="about-lead">
+          От уютных бенто-тортов на камерный вечер до многослойных десертов к большим семейным событиям — мы печём с заботой о вкусе, свежести и внешнем виде.
+        </p>
+        <a class="btn-light" href="builder.html">Перейти в конструктор</a>
+      </div>
+    </section>
+
+    <section class="section-wrap">
+      <div class="story-card">
+        <div class="story-photo-box">
+          <img
+            class="story-photo"
+            src="IMG_5757.JPG"
+            alt="Логотип и десерты кондитерской CakeRequest"
+          >
+        </div>
+        <div>
+          <h2 class="section-heading">Как всё начиналось</h2>
+          <p class="section-text">
+            CakeRequest задумывался как удобное пространство, где заказчику не нужно гадать о цене и тратить часы на уточнение деталей.
+          </p>
+          <p class="section-text">
+            Мы собрали понятные вкусы, честный расчёт стоимости и аккуратный декор, чтобы подготовка к празднику приносила удовольствие с первой минуты.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap">
+      <h2 class="section-heading">Наши принципы</h2>
+      <div class="values-grid">
+        <article class="value-card">
+          <h3 class="value-title">Свежие ингредиенты</h3>
+          <p class="value-desc">
+            Готовим каждый заказ индивидуально под дату события, используя натуральные ягоды, шоколад и сливочные кремы.
+          </p>
+        </article>
+
+        <article class="value-card">
+          <h3 class="value-title">Прозрачный расчёт</h3>
+          <p class="value-desc">
+            Вы заранее видите, как выбор формата, начинки и оформления влияет на итоговую стоимость десерта.
+          </p>
+        </article>
+
+        <article class="value-card">
+          <h3 class="value-title">Эстетика без перегруза</h3>
+          <p class="value-desc">
+            Сохраняем спокойный, гармоничный стиль оформления, который уместен и на дне рождения, и на тёплой встрече с близкими.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">CakeRequest</div>
+        <div class="phone-box">
+          <span id="bakeryPhone">+7 (915) 067 63 01 </span>
+          <button type="button" class="copy-phone-btn" id="copyPhoneBtn">Скопировать номер</button>
+        </div>
+        <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+      </div>
+
+      <div class="social-links">
+        <a href="https://t.me/cakerequestt_bot" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://www.instagram.com/marfjek_cakes?gwpx=ems3M202eG84eHFr&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://wa.me/79057312166?s=p" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+    const bakeryPhone = document.getElementById('bakeryPhone');
+    const copyStatus = document.getElementById('copyStatus');
+
+    copyPhoneBtn.addEventListener('click', async () => {
+      const numberText = bakeryPhone.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(numberText);
+        copyStatus.textContent = 'Номер скопирован';
+      } catch {
+        const tempInput = document.createElement('input');
+        tempInput.value = numberText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        copyStatus.textContent = 'Номер скопирован';
+      }
+      setTimeout(() => {
+        copyStatus.textContent = '';
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
